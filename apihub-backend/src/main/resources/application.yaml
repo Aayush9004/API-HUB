@@ -1,0 +1,46 @@
+spring:
+  servlet:
+    multipart:
+      enabled: false
+  mvc:
+    formcontent:
+      filter:
+        enabled: false
+    dispatch-options-request: true
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/apihub}
+    username: ${DB_USER:apihub}
+    password: ${DB_PASSWORD:apihub-local}
+    hikari:
+      data-source-properties:
+        connectionTimeZone: UTC
+        forceConnectionTimeZoneToSession: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  data:
+    redis:
+      url: ${REDIS_URL:redis://127.0.0.1:6379}
+      connect-timeout: 1s
+      timeout: 1s
+server:
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${SECURE_COOKIES:false}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+apihub:
+  demo-origin: ${DEMO_ORIGIN:}
+  admin-email: ${ADMIN_EMAIL:}
+  admin-password: ${ADMIN_PASSWORD:}
